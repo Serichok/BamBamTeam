@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Home - Toys & More</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background: #F5F5F5;
+            color: #2D2D2D;
+        }
+
+        /* Header Styles */
+        .header {
+            background: white;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 915px;
+            margin: 0 40px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border: 1px solid #E5E5E5;
+            border-radius: 8px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 14px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .auth-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .auth-link {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #2D2D2D;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .auth-link:hover {
+            color: #7C3AED;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 24px;
+            height: 24px;
+            position: relative;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .become-seller-btn {
+            padding: 10px 24px;
+            background: white;
+            border: 2px solid #7C3AED;
+            color: #7C3AED;
+            border-radius: 8px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .become-seller-btn:hover {
+            background: #7C3AED;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: white;
+            padding: 40px;
+            margin: 20px 40px;
+            border-radius: 16px;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .countdown-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .countdown {
+            display: inline-flex;
+            gap: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .countdown span {
+            font-weight: 600;
+            color: #7C3AED;
+        }
+
+        .hero-image-container {
+            position: relative;
+            background: #E8E8E8;
+            border-radius: 12px;
+            padding: 0px;
+            text-align: center;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: auto;
+        }
+
+        .details-btn {
+            margin-top: 30px;
+            padding: 12px 32px;
+            background: white;
+            border: 2px solid #2D2D2D;
+            border-radius: 8px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .details-btn:hover {
+            background: #2D2D2D;
+            color: white;
+        }
+
+        /* Local Gems Section */
+        .local-gems {
+            padding: 60px 40px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .gems-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .gem-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .gem-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .gem-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #F0F0F0;
+        }
+
+        .gem-item:last-child {
+            border-bottom: none;
+        }
+
+        .gem-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .gem-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #7C3AED;
+        }
+
+        .gem-count {
+            background: #2D2D2D;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Promo Banner */
+        .promo-banner {
+            margin: 40px;
+            background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%);
+            border-radius: 16px;
+            padding: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+        }
+
+        .promo-content h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .promo-price {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .promo-price .original {
+            text-decoration: line-through;
+            opacity: 0.7;
+            margin-left: 10px;
+            font-size: 20px;
+        }
+
+        .promo-image {
+            max-width: 400px;
+            height: auto;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .categories-section h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-image {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+        }
+
+        .category-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 60px 40px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .view-all-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            color: #2D2D2D;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .sale-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #7C3AED;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .product-image-container {
+            background: #F5F5F5;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .product-description {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-pricing {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .current-price {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .original-price {
+            font-size: 14px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        /* Credit Card Banner */
+        .credit-banner {
+            margin: 40px;
+            background: #4A5568;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        /* MP Sellers Section */
+        .mp-sellers {
+            padding: 60px 40px;
+        }
+
+        .mp-sellers h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .sellers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .seller-card {
+            border-radius: 16px;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .seller-card.dark {
+            background: #2D2D2D;
+            color: white;
+        }
+
+        .seller-card.light {
+            background: #E8E8E8;
+            color: #2D2D2D;
+        }
+
+        .seller-card h3 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .seller-cta {
+            padding: 14px 32px;
+            background: white;
+            color: #2D2D2D;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .analytics-image {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        /* Footer */
+        footer {
+            background: white;
+            margin-top: 4rem;
+            padding: 3rem 2rem 1rem;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            width: 50px;
+            height: 50px;
+        }
+
+        .footer-column h4 {
+            font-size: 16px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column ul li a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #7c3aed;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            border-top: 1px dashed #e5e5e5;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links span {
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        .social-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .next-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .menu-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+                flex-wrap: wrap;
+            }
+
+            .search-container {
+                order: 3;
+                width: 100%;
+                margin: 15px 0 0 0;
+            }
+
+            .hero-section {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .hero-image-container {
+                padding: 30px;
+            }
+
+            .gems-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .promo-banner {
+                margin: 20px;
+                padding: 40px 30px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .promo-image {
+                max-width: 250px;
+                margin-top: 30px;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sellers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 24px;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\Vector.png" alt="Logo" class="logo">
+        
+        <div class="search-container">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="#666" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="text" class="search-input" placeholder="SEARCH">
+        </div>
+
+        <div class="header-actions">
+            <div class="auth-links">
+                <a href="#" class="auth-link">Log In</a>
+                <a href="#" class="auth-link">Sign Up</a>
+            </div>
+            <button class="become-seller-btn">BECOME A SELLER</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1 class="hero-title">PRODUCT OF THE DAY</h1>
+        <div class="countdown-container">
+            <div class="countdown">
+                OF THE DAY : <span>24H : 59M:03S</span> • PRODUCTS IN THE DAY : <span>AXL-M42650</span> • VOUCHER In The D...
+            </div>
+        </div>
+        <div class="hero-image-container">
+            <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\day.png" alt="Product of the Day" class="hero-image">
+        </div>
+        <div style="text-align: center;">
+            <button class="details-btn">DETAILS</button>
+        </div>
+    </section>
+
+    <!-- Local Gems Section -->
+    <section class="local-gems">
+        <h2 class="section-title">Discover Local Gems:</h2>
+        <p class="section-subtitle">Find Brands Near You Today!</p>
+        
+        <div class="gems-grid">
+            <div class="gem-card">
+                <h3>Bhopal</h3>
+                <div class="gem-item">
+                    <div class="gem-info">
+                        <div class="gem-icon" style="background: #10B981;"></div>
+                        <span>Toys</span>
+                    </div>
+                    <span class="gem-count">120+</span>
+                </div>
+                <div class="gem-item">
+                    <div class="gem-info">
+                        <div class="gem-icon" style="background: #F59E0B;"></div>
+                        <span>Sports</span>
+                    </div>
+                    <span class="gem-count">85+</span>
+                </div>
+                <div class="gem-item">
+                    <div class="gem-info">
+                        <div class="gem-icon" style="background: #EF4444;"></div>
+                        <span>Gaming</span>
+                    </div>
+                    <span class="gem-count">95+</span>
+                </div>
+                <div class="gem-item">
+                    <div class="gem-info">
+                        <div class="gem-icon" style="background: #3B82F6;"></div>
+                        <span>Books</span>
+                    </div>
+                    <span class="gem-count">200+</span>
+                </div>
+            </div>
+
+            <div class="gem-card">
+                <h3>Lucknow</h3>
+                <div class="gem-item">
+                    <div class="gem-info">
+                        <div class="gem-icon" style="background: #8B5CF6;"></div>
+                        <span>Fashion</span>
+                    </div>
+                    <span class="gem-count">150+</span>
+                </div>
+                <div class="gem-item">
+                    <div class="gem-info">
+                        <div class="gem-icon" style="background: #EC4899;"></div>
+                        <span>Beauty</span>
+                    </div>
+                    <span class="gem-count">75+</span>
+                </div>
+                <div class="gem-item">
+                    <div class="gem-info">
+                        <div class="gem-icon" style="background: #14B8A6;"></div>
+                        <span>Home</span>
+                    </div>
+                    <span class="gem-count">110+</span>
+                </div>
+                <div class="gem-item">
+                    <div class="gem-info">
+                        <div class="gem-icon" style="background: #F97316;"></div>
+                        <span>Electronics</span>
+                    </div>
+                    <span class="gem-count">90+</span>
+                </div>
+            </div>
+
+            <div class="gem-card">
+                <h3>Bangalore</h3>
+                <div style="padding: 20px; text-align: center;">
+                    <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\featured.png" alt="Featured Product" style="width: 100%; border-radius: 8px; margin-bottom: 15px;">
+                    <p style="font-size: 13px; color: #666; margin-bottom: 8px;">Introducing the Neon Blaster 3D – your gateway to a...</p>
+                    <p style="font-weight: 600;">Starting at <span style="color: #7C3AED; font-size: 18px;">$50</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Banner 1 -->
+    <section class="promo-banner">
+        <div class="promo-content">
+            <h2>Connecting Easier<br>Than Ever Before</h2>
+            <div class="promo-price">
+                $27 <span class="original">$77</span>
+            </div>
+        </div>
+        <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\airpods.png" alt="AirPods" class="promo-image">
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <h2>CATEGORIES</h2>
+        <div class="categories-grid">
+            <div class="category-card">
+                <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\chair.png" alt="Dolls" class="category-image">
+                <h3>DOLLS</h3>
+            </div>
+            <div class="category-card">
+                <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\guitar.png" alt="guitar" class="category-image">
+                <h3>guitar</h3>
+            </div>
+            <div class="category-card">
+                <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\phone.png" alt="Phones" class="category-image">
+                <h3>PHONES</h3>
+            </div>
+            <div class="category-card">
+                <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\bike.png" alt="Remote Toys" class="category-image">
+                <h3>REMOTE TOYS</h3>
+            </div>
+            <div class="category-card">
+                <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\puzzle.png" alt="Puzzles" class="category-image">
+                <h3>PUZZLES</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Products -->
+    <section class="products-section">
+        <div class="section-header">
+            <h2 class="section-title">Trending Products Worldwide</h2>
+            <button class="view-all-btn">
+                Check out all the trending products
+                <img src="/images/vector-20-286-29.png" alt="Arrow" style="width: 16px;">
+            </button>
+        </div>
+        <div class="products-grid">
+            <div class="product-card">
+                <span class="sale-badge">2% off</span>
+                <div class="product-image-container">
+                    <img src="/images/rectangle-207-20-281-29.png" alt="Product" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Nikkon 360</h3>
+                    <p class="product-description">Elevate your photography game with our range of high-quality cam...</p>
+                    <div class="product-pricing">
+                        <span class="current-price">$800</span>
+                        <span class="original-price">$1300</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="sale-badge">2% off</span>
+                <div class="product-image-container">
+                    <img src="/images/rectangle-207-20-282-29.png" alt="Product" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Nikkon 360</h3>
+                    <p class="product-description">Elevate your photography game with our range of high-quality cam...</p>
+                    <div class="product-pricing">
+                        <span class="current-price">$800</span>
+                        <span class="original-price">$1300</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="sale-badge">2% off</span>
+                <div class="product-image-container">
+                    <img src="/images/rectangle-207.png" alt="Product" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Nikkon 360</h3>
+                    <p class="product-description">Elevate your photography game with our range of high-quality cam...</p>
+                    <div class="product-pricing">
+                        <span class="current-price">$800</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="/images/rectangle-207-20-281-29.png" alt="Product" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Nikkon 360</h3>
+                    <p class="product-description">Elevate your photography game with our range of high-quality cam...</p>
+                    <div class="product-pricing">
+                        <span class="current-price">$800</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Credit Card Banner -->
+    <div class="credit-banner">
+        10% off when paying by credit card
+    </div>
+
+    <!-- Featured Products -->
+    <section class="products-section">
+        <div class="section-header">
+            <h2 class="section-title">Featured Products</h2>
+            <button class="view-all-btn">
+                Check out all the trending products
+                <img src="/images/vector-20-286-29.png" alt="Arrow" style="width: 16px;">
+            </button>
+        </div>
+        <div class="products-grid">
+            <div class="product-card">
+                <span class="sale-badge">2% off</span>
+                <div class="product-image-container">
+                    <img src="/images/rectangle-207-20-282-29.png" alt="Product" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Nikkon 360</h3>
+                    <p class="product-description">Elevate your photography game with our range of high-quality cam...</p>
+                    <div class="product-pricing">
+                        <span class="current-price">$800</span>
+                        <span class="original-price">$1300</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="sale-badge">2% off</span>
+                <div class="product-image-container">
+                    <img src="/images/rectangle-207-20-281-29.png" alt="Product" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Nikkon 360</h3>
+                    <p class="product-description">Elevate your photography game with our range of high-quality cam...</p>
+                    <div class="product-pricing">
+                        <span class="current-price">$800</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="sale-badge">2% off</span>
+                <div class="product-image-container">
+                    <img src="/images/rectangle-207.png" alt="Product" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Nikkon 360</h3>
+                    <p class="product-description">Elevate your photography game with our range of high-quality cam...</p>
+                    <div class="product-pricing">
+                        <span class="current-price">$800</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="sale-badge">2% off</span>
+                <div class="product-image-container">
+                    <img src="/images/rectangle-207-20-282-29.png" alt="Product" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Nikkon 360</h3>
+                    <p class="product-description">Elevate your photography game with our range of high-quality cam...</p>
+                    <div class="product-pricing">
+                        <span class="current-price">$800</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recently Added -->
+    <section class="products-section">
+        <div class="section-header">
+            <h2 class="section-title">Recently Added</h2>
+            <button class="view-all-btn">
+                Check out all the trending products
+                <img src="/images/vector-20-286-29.png" alt="Arrow" style="width: 16px;">
+            </button>
+        </div>
+        <div class="products-grid">
+            <div class="product-card">
+                <span class="sale-badge">2% off</span>
+                <div class="product-image-container">
+                    <img src="/images/rectangle-207-20-281-29.png" alt="Product" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Nikkon 360</h3>
+                    <p class="product-description">Elevate your photography game with our range of high-quality cam...</p>
+                    <div class="product-pricing">
+                        <span class="current-price">$800</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="sale-badge">2% off</span>
+                <div class="product-image-container">
+                    <img src="/images/rectangle-207-20-282-29.png" alt="Product" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Nikkon 360</h3>
+                    <p class="product-description">Elevate your photography game with our range of high-quality cam...</p>
+                    <div class="product-pricing">
+                        <span class="current-price">$800</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="sale-badge">2% off</span>
+                <div class="product-image-container">
+                    <img src="/images/rectangle-207.png" alt="Product" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Nikkon 360</h3>
+                    <p class="product-description">Elevate your photography game with our range of high-quality cam...</p>
+                    <div class="product-pricing">
+                        <span class="current-price">$800</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="sale-badge">2% off</span>
+                <div class="product-image-container">
+                    <img src="/images/rectangle-207-20-281-29.png" alt="Product" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Nikkon 360</h3>
+                    <p class="product-description">Elevate your photography game with our range of high-quality cam...</p>
+                    <div class="product-pricing">
+                        <span class="current-price">$800</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Banner 2 -->
+    <section class="promo-banner" style="background: linear-gradient(135deg, #3B82F6 0%, #7C3AED 100%);">
+        <div class="promo-content">
+            <h2>Incredible features<br>and fresh new ideas</h2>
+            <p style="margin-top: 10px; font-size: 16px;">Starting At</p>
+            <div class="promo-price">$97</div>
+        </div>
+        <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\razer.png" alt="Toys" class="promo-image">
+    </section>
+
+    <!-- Top Rated Products -->
+    <section class="products-section">
+        <div class="section-header">
+            <h2 class="section-title">Top Rated Products</h2>
+            <button class="view-all-btn">
+                Check out all the trending products
+                <img src="/images/vector-20-286-29.png" alt="Arrow" style="width: 16px;">
+            </button>
+        </div>
+        <div class="products-grid">
+            <div class="product-card">
+                <span class="sale-badge">2% off</span>
+                <div class="product-image-container">
+                    <img src="/images/rectangle-207.png" alt="Product" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Nikkon 360</h3>
+                    <p class="product-description">Elevate your photography game with our range of high-quality cam...</p>
+                    <div class="product-pricing">
+                        <span class="current-price">$800</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="sale-badge">2% off</span>
+                <div class="product-image-container">
+                    <img src="/images/rectangle-207-20-281-29.png" alt="Product" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Nikkon 360</h3>
+                    <p class="product-description">Elevate your photography game with our range of high-quality cam...</p>
+                    <div class="product-pricing">
+                        <span class="current-price">$800</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="sale-badge">2% off</span>
+                <div class="product-image-container">
+                    <img src="/images/rectangle-207-20-282-29.png" alt="Product" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Nikkon 360</h3>
+                    <p class="product-description">Elevate your photography game with our range of high-quality cam...</p>
+                    <div class="product-pricing">
+                        <span class="current-price">$800</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="sale-badge">2% off</span>
+                <div class="product-image-container">
+                    <img src="/images/rectangle-207-20-281-29.png" alt="Product" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Nikkon 360</h3>
+                    <p class="product-description">Elevate your photography game with our range of high-quality cam...</p>
+                    <div class="product-pricing">
+                        <span class="current-price">$800</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MP Sellers Section -->
+    <section class="mp-sellers">
+        <h2>MP.SELLERS</h2>
+        <div class="sellers-grid">
+            <div class="seller-card dark">
+                <h3>Turn Your Passion<br>into Profit! Become<br>a Seller Now!</h3>
+                <button class="seller-cta">BECOME A SELLER</button>
+            </div>
+            <div class="seller-card light">
+                <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\dashboard.png" alt="Analytics Dashboard" class="analytics-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-top">
+                <div class="footer-column">
+                    <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\Vector.png" alt="Logo" class="footer-logo">
+                </div>
+                <div class="footer-column">
+                    <ul>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Trust & Safety</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <ul>
+                        <li><a href="#">Seller Support</a></li>
+                        <li><a href="#">Buyer Protection</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <ul>
+                        <li><a href="#">Site Map</a></li>
+                        <li><a href="#">Copyright</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <ul>
+                        <li><a href="#">FAQS</a></li>
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <div class="next-feature">
+                        <span>Next Feature</span>
+                        <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\Vector (1).png" alt="Menu" class="menu-icon">
+                        <span>M-Place</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="#">Cookies Policy</a>
+                    <a href="#">Legal Terms</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                <div class="social-links">
+                    <span>Connect:</span>
+                    <a href="#">Instagram</a>
+                    <a href="#">Linkedin</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Youtube</a>
+                    <a href="#">Youtube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    </footer>
+</body>
+</html>

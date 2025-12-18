@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex: 1;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 915px;
+            margin: 0 40px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border: 1px solid #E5E5E5;
+            border-radius: 8px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 14px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .icon-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .icon-button img {
+            width: 15px;
+            height: 15px;
+        }
+
+        .profile-pic {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .become-seller-btn {
+            background: transparent;
+            border: 2px solid #7c3aed;
+            color: #7c3aed;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .become-seller-btn:hover {
+            background: #7c3aed;
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        /* Success Message */
+        .success-message {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .success-message h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d2d2d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .checkmark {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #10b981;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .checkmark::after {
+            content: '✓';
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* Progress Tracker */
+        .progress-section {
+            background-color: #f8f8f8;
+            padding: 50px 40px;
+            border-radius: 12px;
+            margin-bottom: 50px;
+        }
+
+        .progress-tracker {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #e0e0e0;
+            z-index: 1;
+        }
+
+        .progress-line-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background-color: #0ea5e9;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .progress-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .progress-circle.active {
+            background-color: #0ea5e9;
+        }
+
+        .progress-circle.completed {
+            background-color: #0ea5e9;
+        }
+
+        .progress-circle::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: white;
+        }
+
+        .progress-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #9ca3af;
+            text-align: center;
+        }
+
+        .progress-label.active {
+            color: #0ea5e9;
+        }
+
+        .progress-date {
+            font-size: 12px;
+            color: #6b7280;
+            text-align: center;
+        }
+
+        /* Order Details Section */
+        .order-details-section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #2d2d2d;
+        }
+
+        .order-info-box {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .order-number {
+            font-size: 16px;
+            color: #6b7280;
+        }
+
+        .order-number strong {
+            color: #2d2d2d;
+            font-weight: 700;
+        }
+
+        .view-order-btn {
+            padding: 12px 32px;
+            background-color: transparent;
+            color: #7c3aed;
+            border: 2px solid #7c3aed;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .view-order-btn:hover {
+            background-color: #7c3aed;
+            color: #ffffff;
+        }
+
+        .price-summary {
+            display: flex;
+            justify-content: flex-end;
+            gap: 60px;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .price-label {
+            color: #6b7280;
+        }
+
+        .price-value {
+            font-weight: 600;
+            color: #2d2d2d;
+        }
+
+        .total-row {
+            margin-top: 12px;
+        }
+
+        .total-row .price-label {
+            color: #7c3aed;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .total-row .price-value {
+            color: #7c3aed;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        /* Product List */
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-image {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            background-color: #f9fafb;
+            border-radius: 8px;
+            padding: 8px;
+            flex-shrink: 0;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d2d2d;
+            margin-bottom: 4px;
+        }
+
+        .product-seller {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .product-seller strong {
+            color: #2d2d2d;
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2d2d2d;
+            white-space: nowrap;
+        }
+
+        .original-price {
+            font-size: 16px;
+            color: #9ca3af;
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #fff;
+            border-top: 1px solid #e5e5e5;
+            padding: 40px 40px 20px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #7c3aed;
+        }
+
+        .footer-logo {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 15px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #e5e5e5;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .social-links span {
+            font-size: 13px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .social-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #7c3aed;
+        }
+
+        .next-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .menu-icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .header-container {
+                padding: 0 20px;
+            }
+
+            main {
+                padding: 40px 20px;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .price-summary {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            .search-bar {
+                display: none;
+            }
+
+            .header-icons {
+                gap: 15px;
+            }
+
+            .become-seller-btn {
+                font-size: 12px;
+                padding: 8px 16px;
+            }
+
+            .success-message h1 {
+                font-size: 24px;
+                flex-direction: column;
+            }
+
+            .progress-section {
+                padding: 30px 20px;
+            }
+
+            .progress-tracker {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .progress-line {
+                display: none;
+            }
+
+            .progress-step {
+                flex-direction: row;
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .progress-circle {
+                flex-shrink: 0;
+            }
+
+            .progress-info {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .order-info-box {
+                padding: 20px;
+            }
+
+            .order-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .price-summary {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .product-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .product-price {
+                align-self: flex-end;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .footer-social {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 24px;
+            }
+
+            .success-message h1 {
+                font-size: 20px;
+            }
+
+            .checkmark {
+                width: 32px;
+                height: 32px;
+            }
+
+            .product-image {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header-icons .icon-btn:not(:last-child) {
+                display: none;
+            }
+
+            .become-seller-btn span {
+                display: none;
+            }
+
+            .become-seller-btn::after {
+                content: 'SELLER';
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-left">
+            <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\Denis Project order part\Denis Project order part\image\Vector.png" alt="Logo" class="logo">
+        <div class="search-container">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="#666" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="text" class="search-input" placeholder="SEARCH">
+        </div>
+        </div>
+        <div class="header-right">
+            <button class="icon-button"><img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\Denis Project order part\Denis Project order part\image\icons.png"></button>
+            <button class="icon-button"><img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\Denis Project order part\Denis Project order part\image\Group 2.png"></button>
+            <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\Denis Project order part\Denis Project order part\image\Ellipse 15.png" alt="Profile" class="profile-pic">
+            <button class="become-seller-btn">Become a Seller</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Success Message -->
+        <div class="success-message">
+            <h1>
+                <span class="checkmark"></span>
+                Woohoo! Your Order Is Confirmed.
+            </h1>
+        </div>
+
+        <!-- Progress Tracker -->
+        <div class="progress-section">
+            <div class="progress-tracker">
+                <div class="progress-line">
+                    <div class="progress-line-fill" style="width: 0%;"></div>
+                </div>
+                
+                <div class="progress-step">
+                    <div class="progress-circle active"></div>
+                    <div class="progress-info">
+                        <div class="progress-label active">Order Confirmed</div>
+                        <div class="progress-date">29 Dec,2023</div>
+                    </div>
+                </div>
+
+                <div class="progress-step">
+                    <div class="progress-circle"></div>
+                    <div class="progress-info">
+                        <div class="progress-label">Ready to Shipped</div>
+                        <div class="progress-date">31 Dec,2023</div>
+                    </div>
+                </div>
+
+                <div class="progress-step">
+                    <div class="progress-circle"></div>
+                    <div class="progress-info">
+                        <div class="progress-label">Delivery</div>
+                        <div class="progress-date">Expected by, 16 Jan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Details -->
+        <div class="order-details-section">
+            <h2 class="section-title">Order Details</h2>
+            
+            <div class="order-info-box">
+                <div class="order-header">
+                    <div class="order-number">
+                        Your order number is : <strong>20/B</strong>
+                    </div>
+                    <button class="view-order-btn">VIEW ORDER</button>
+                </div>
+
+                <div class="price-summary">
+                    <div>
+                        <div class="price-row">
+                            <span class="price-label">3 Item</span>
+                            <span class="price-value">$750.00</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="price-label">Delivery</span>
+                            <span class="price-value">$6.99</span>
+                        </div>
+                        <div class="price-row total-row">
+                            <span class="price-label">Total</span>
+                            <span class="price-value">$756.99</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-list">
+                    <div class="product-item">
+                        <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\Denis Project order part\Denis Project order part\image\Rectangle 7 (2).png" alt="TikTok Mini Toy Gun" class="product-image">
+                        <div class="product-info">
+                            <div class="product-name">TikTok Mini Toy Gun 3D STL File 356</div>
+                            <div class="product-seller">By <strong>Ppik Toys</strong></div>
+                        </div>
+                        <div class="product-price">
+                            $50
+                            <span class="original-price">$60</span>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\Denis Project order part\Denis Project order part\image\Rectangle 7 (1).png" alt="Toy Car" class="product-image">
+                        <div class="product-info">
+                            <div class="product-name">Toy Car</div>
+                            <div class="product-seller">By <strong>Ppik Toys</strong></div>
+                        </div>
+                        <div class="product-price">$100</div>
+                    </div>
+
+                    <div class="product-item">
+                        <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\Denis Project order part\Denis Project order part\image\Rectangle 7.png" alt="Z Fold 40 Sumsung" class="product-image">
+                        <div class="product-info">
+                            <div class="product-name">Z Fold 40 Sumsung</div>
+                            <div class="product-seller">By <strong>Sumsung</strong></div>
+                        </div>
+                        <div class="product-price">$600</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\Denis Project order part\Denis Project order part\imagehist\Vector (7).png" alt="Logo" class="footer-logo">
+                <ul>
+                    <li><a href="#">Returns & Refunds</a></li>
+                    <li><a href="#">Trust & Safety</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Seller Support</h3>
+                <ul>
+                    <li><a href="#">Buyer Protection</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Site Map</h3>
+                <ul>
+                    <li><a href="#">Copyright</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>FAQS</h3>
+                <ul>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Contact us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <div class="next-feature">
+                    <span>Next Feature</span>
+                    <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\Denis Project order part\Denis Project order part\imagehist\Vector (8).png" alt="Menu" class="menu-icon">
+                    <span>M.Place</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-links">
+                <a href="#">Cookies Policy</a>
+                <a href="#">Legal Terms</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="social-links">
+                <span>Connect:</span>
+                <a href="#">Instagram</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">Facebook</a>
+                <a href="#">Youtube</a>
+                <a href="#">Youtube</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

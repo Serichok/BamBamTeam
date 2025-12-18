@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - 3D Marketplace</title>
+    <!-- Added Google Fonts import for Chakra Petch -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Updated font family to Chakra Petch */
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: #f9f9f9;
+            color: #1a1a1a;
+        }
+
+        /* Header Styles */
+       header {
+            background-color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex: 1;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 915px;
+            margin: 0 40px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border: 1px solid #E5E5E5;
+            border-radius: 8px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 14px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .icon-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .icon-button img {
+            width: 15px;
+            height: 15px;
+        }
+
+        .profile-pic {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .become-seller-btn {
+            background: transparent;
+            border: 2px solid #7c3aed;
+            color: #7c3aed;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .become-seller-btn:hover {
+            background: #7c3aed;
+            color: white;
+        }
+
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            font-size: 14px;
+            background-color: #fafafa;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #7c3aed;
+            background-color: white;
+        }
+
+        input::placeholder {
+            color: #ccc;
+        }
+
+        .required {
+            color: #e11d48;
+        }
+
+        .help-text {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* Card Input */
+        .card-input-wrapper {
+            position: relative;
+        }
+
+        .card-input-wrapper::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 16px;
+            background: linear-gradient(to right, #ccc 0%, #ccc 40%, transparent 40%, transparent 60%, #ccc 60%);
+        }
+
+        .card-input-wrapper input {
+            padding-left: 45px;
+        }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Delivery Options */
+        .delivery-option {
+            border: 2px solid #e5e5e5;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .delivery-option.selected {
+            border-color: #7c3aed;
+            background-color: #faf5ff;
+        }
+
+        .delivery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.25rem;
+        }
+
+        .delivery-title {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .delivery-price {
+            color: #7c3aed;
+            font-weight: 600;
+        }
+
+        .delivery-description {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* Checkbox */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 0.5rem;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .item-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .item-seller {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .item-seller strong {
+            color: #1a1a1a;
+        }
+
+        .item-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.5rem;
+        }
+
+        .item-price {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .item-old-price {
+            font-size: 12px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #999;
+            font-size: 18px;
+        }
+
+        .summary-totals {
+            margin-top: 1.5rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-size: 14px;
+        }
+
+        .summary-row.total {
+            font-size: 16px;
+            font-weight: 700;
+            color: #7c3aed;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        /* Footer */
+        footer {
+            background: white;
+            margin-top: 4rem;
+            padding: 3rem 2rem 1rem;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            width: 50px;
+            height: 50px;
+        }
+
+        .footer-column h4 {
+            font-size: 16px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column ul li a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #7c3aed;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            border-top: 1px dashed #e5e5e5;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links span {
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        .social-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .next-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .menu-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem;
+            }
+
+            .search-container {
+                max-width: 200px;
+            }
+
+            .header-right {
+                gap: 0.5rem;
+            }
+
+            .become-seller-btn {
+                padding: 0.5rem 1rem;
+                font-size: 11px;
+            }
+
+            .container {
+                padding: 0 1rem;
+                margin: 1rem auto;
+            }
+
+            .form-section,
+            .order-summary {
+                padding: 1.5rem;
+            }
+
+            .form-row,
+            .card-row {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                padding: 2rem 1rem 1rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-left {
+                gap: 0.5rem;
+            }
+
+            .logo {
+                width: 32px;
+                height: 32px;
+            }
+
+            .search-container {
+                display: none;
+            }
+
+            .become-seller-btn {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\Vector.png" alt="Logo" class="logo">
+        <div class="search-container">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="#666" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="text" class="search-input" placeholder="SEARCH">
+        </div>
+        </div>
+        <div class="header-right">
+            <button class="icon-button"><img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\Vector (2).png"></button>
+            <button class="icon-button"><img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\Vector (3).png"></button>
+            <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\Ellipse 15.png" alt="Profile" class="profile-pic">
+            <button class="become-seller-btn">Become a Seller</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="left-column">
+            <!-- Shipping Address -->
+            <div class="form-section">
+                <h2 class="section-title">Shipping Address</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" placeholder="First Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" placeholder="Last Name">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Delivery Address</label>
+                    <input type="text" placeholder="Find Delivery Address">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="Phone Number">
+                </div>
+            </div>
+
+            <!-- Contact Details -->
+            <div class="form-section" style="margin-top: 1.5rem;">
+                <h2 class="section-title">Contact Details</h2>
+                <p class="help-text">We will use these details to keep you inform about your delivery.</p>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email <span class="required">*</span></label>
+                        <input type="email" placeholder="Email">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="Phone Number">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Details -->
+            <div class="form-section" style="margin-top: 1.5rem;">
+                <h2 class="section-title">Card Details</h2>
+                <div class="form-group">
+                    <label>Card <span class="required">*</span></label>
+                    <div class="card-input-wrapper">
+                        <input type="text" placeholder="1234 1234 1234 1234">
+                    </div>
+                </div>
+                <div class="card-row">
+                    <div class="form-group">
+                        <label>Security Code <span class="required">*</span></label>
+                        <input type="text" placeholder="123">
+                    </div>
+                    <div class="form-group">
+                        <label>Expiration Date <span class="required">*</span></label>
+                        <input type="text" placeholder="MM/YY">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery Options -->
+            <div class="form-section" style="margin-top: 1.5rem;">
+                <h2 class="section-title">Delivery Options</h2>
+                <div class="delivery-option">
+                    <div class="delivery-header">
+                        <span class="delivery-title">Standard Delivery</span>
+                        <span class="delivery-price">$6.99</span>
+                    </div>
+                    <p class="delivery-description">Enter your address to see when you'll get your order</p>
+                </div>
+                <div class="delivery-option selected">
+                    <div class="delivery-header">
+                        <span class="delivery-title">Fast Delivery</span>
+                        <span class="delivery-price">$9.00</span>
+                    </div>
+                    <p class="delivery-description">Enter your address to see when you'll get your order</p>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="billing" checked>
+                    <label for="billing">My billing and delivery information are the same</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="age" checked>
+                    <label for="age">I'm 13+ year old</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+            <h2 class="section-title">Order Summary</h2>
+            
+            <div class="order-item">
+                <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\Rectangle 7.png" alt="TikTok Mini Toy Gun" class="item-image">
+                <div class="item-details">
+                    <div class="item-title">TikTok Mini Toy Gun 3D STL File 356</div>
+                    <div class="item-seller">By <strong>Ppik Toys</strong></div>
+                </div>
+                <div class="item-right">
+                    <div>
+                        <span class="item-price">$50</span>
+                        <span class="item-old-price">$60</span>
+                    </div>
+                    <button class="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\trash-can 1.png"></button>
+                </div>
+            </div>
+
+            <div class="order-item">
+                <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\Rectangle 7 (1).png" alt="Toy Car" class="item-image">
+                <div class="item-details">
+                    <div class="item-title">Toy Car</div>
+                    <div class="item-seller">By <strong>Ppik Toys</strong></div>
+                </div>
+                <div class="item-right">
+                    <span class="item-price">$100</span>
+                    <button class="delete-btn"><img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\trash-can 1.png"></button>
+                </div>
+            </div>
+
+            <div class="order-item">
+                <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\Rectangle 7 (2).png" alt="Z Fold 40 Samsung" class="item-image">
+                <div class="item-details">
+                    <div class="item-title">Z Fold 40 Sumsung</div>
+                    <div class="item-seller">By <strong>Sumsung</strong></div>
+                </div>
+                <div class="item-right">
+                    <span class="item-price">$600</span>
+                    <button class="delete-btn"><img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\trash-can 1.png"></button>
+                </div>
+            </div>
+
+            <div class="summary-totals">
+                <div class="summary-row">
+                    <span>3 Item</span>
+                    <span>$650.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <span>$6.99</span>
+                </div>
+                <div class="summary-row">
+                    <span>Import Duty</span>
+                    <span>$0.99</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span>$659.99</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-top">
+                <div class="footer-column">
+                    <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\Vector.png" alt="Logo" class="footer-logo">
+                </div>
+                <div class="footer-column">
+                    <ul>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Trust & Safety</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <ul>
+                        <li><a href="#">Seller Support</a></li>
+                        <li><a href="#">Buyer Protection</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <ul>
+                        <li><a href="#">Site Map</a></li>
+                        <li><a href="#">Copyright</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <ul>
+                        <li><a href="#">FAQS</a></li>
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <div class="next-feature">
+                        <span>Next Feature</span>
+                        <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\dias html\arsen part\img\Vector (1).png" alt="Menu" class="menu-icon">
+                        <span>M-Place</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="#">Cookies Policy</a>
+                    <a href="#">Legal Terms</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                <div class="social-links">
+                    <span>Connect:</span>
+                    <a href="#">Instagram</a>
+                    <a href="#">Linkedin</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Youtube</a>
+                    <a href="#">Youtube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

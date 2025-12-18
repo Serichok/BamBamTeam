@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
+
+        * {
+            font-family: "Chakra Petch", sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f8f8f8;
+            color: #333;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 16px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            max-width: 400px;
+            background-color: #f5f5f5;
+            border-radius: 20px;
+            padding: 8px 16px;
+        }
+
+        .search-icon {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+        .search-input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 13px;
+            flex: 1;
+            color: #333;
+        }
+
+        .search-input::placeholder {
+            color: #999;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-icon {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            cursor: pointer;
+        }
+
+        .profile-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .seller-btn {
+            background-color: #fff;
+            border: 2px solid #7c3aed;
+            color: #7c3aed;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .seller-btn:hover {
+            background-color: #7c3aed;
+            color: #fff;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            color: #000;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            display: flex;
+            gap: 40px;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 40px;
+            overflow-x: auto;
+        }
+
+        .tab {
+            background: none;
+            border: none;
+            padding: 12px 0;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            color: #333;
+        }
+
+        .tab.active {
+            color: #7c3aed;
+            border-bottom-color: #7c3aed;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #000;
+        }
+
+        .profile-content {
+            display: flex;
+            gap: 32px;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .profile-upload h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #000;
+        }
+
+        .profile-upload p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .choose-file-btn {
+            background-color: #7c3aed;
+            color: white;
+            border: none;
+            padding: 10px 32px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .choose-file-btn:hover {
+            background-color: #6d28d9;
+        }
+
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .required {
+            color: #ff0000;
+        }
+
+        .form-input {
+            border: none;
+            border-bottom: 1px solid #ddd;
+            padding: 12px 0;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.3s ease;
+            background-color: transparent;
+            color: #333;
+        }
+
+        .form-input::placeholder {
+            color: #ccc;
+        }
+
+        .form-input:focus {
+            border-bottom-color: #7c3aed;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            margin-bottom: 60px;
+        }
+
+        .section-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #fff;
+            border-top: 1px solid #e0e0e0;
+            padding: 40px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 40px;
+            margin-bottom: 24px;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-logo {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-column ul li a {
+            font-size: 13px;
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: #7c3aed;
+        }
+
+        .next-feature {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .next-feature p {
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .m-place {
+            font-size: 12px;
+            color: #666;
+            border: 1px solid #ddd;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .footer-divider {
+            border-top: 1px dashed #ddd;
+            margin: 24px 0;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-top: 20px;
+            font-size: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #7c3aed;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-social a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            color: #7c3aed;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .header-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .header-left {
+                width: 100%;
+            }
+
+            .search-bar {
+                max-width: 100%;
+            }
+
+            .header-right {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .profile-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .tabs-container {
+                gap: 24px;
+            }
+
+            .tab {
+                font-size: 12px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .footer-top {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 24px;
+                margin-bottom: 24px;
+            }
+
+            .header {
+                padding: 12px 16px;
+            }
+
+            .header-left {
+                gap: 12px;
+            }
+
+            .logo {
+                width: 32px;
+                height: 32px;
+            }
+
+            .search-bar {
+                padding: 6px 12px;
+            }
+
+            .search-icon {
+                width: 16px;
+                height: 16px;
+            }
+
+            .search-input {
+                font-size: 12px;
+            }
+
+            .header-right {
+                gap: 12px;
+            }
+
+            .header-icon {
+                width: 20px;
+                height: 20px;
+            }
+
+            .seller-btn {
+                padding: 6px 12px;
+                font-size: 10px;
+                display: none;
+            }
+
+            .main-content {
+                padding: 24px 16px;
+            }
+
+            .tabs-container {
+                gap: 16px;
+                margin-bottom: 24px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .tab {
+                font-size: 11px;
+                padding: 8px 0;
+                gap: 8px;
+            }
+
+            .profile-avatar {
+                width: 120px;
+                height: 120px;
+            }
+
+            .section-title {
+                font-size: 18px;
+                margin-bottom: 16px;
+            }
+
+            .form-group label {
+                font-size: 12px;
+            }
+
+            .form-input {
+                font-size: 12px;
+                padding: 8px 0;
+            }
+
+            .footer {
+                padding: 24px 16px 16px;
+            }
+
+            .footer-top {
+
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                font-size: 11px;
+                gap: 12px;
+            }
+
+            .footer-links {
+                gap: 12px;
+            }
+
+            .footer-social {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-container {
+                gap: 8px;
+            }
+
+            .page-title {
+                font-size: 20px;
+                margin-bottom: 16px;
+            }
+
+            .tabs-container {
+                gap: 12px;
+                padding-bottom: 8px;
+            }
+
+            .tab {
+                font-size: 10px;
+                padding: 6px 0;
+            }
+
+            .profile-avatar {
+                width: 100px;
+                height: 100px;
+            }
+
+            .profile-upload h3 {
+                font-size: 14px;
+            }
+
+            .profile-upload p {
+                font-size: 12px;
+            }
+
+            .choose-file-btn {
+                padding: 8px 20px;
+                font-size: 11px;
+            }
+
+            .section-title {
+                font-size: 16px;
+                margin-bottom: 12px;
+            }
+
+            .section-description {
+                font-size: 12px;
+            }
+
+            .main-content {
+                padding: 16px 12px;
+            }
+
+            .footer-column ul li a {
+                font-size: 11px;
+            }
+
+            .footer-links a {
+                font-size: 10px;
+            }
+
+            .footer-social a {
+                font-size: 10px;
+            }
+        }
+
+        .next-feature-label {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .device-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .footer-brand {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .footer-right {
+            display: flex;
+            flex-direction: row;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logoicon-OEAxxiuG5DPt5YgsoaoLpBUqguYmRF.png"
+                    alt="Logo" class="logo">
+                <div class="search-bar">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/searchicon-p8igPSXdn5XXfmykqRUXzCHaMMJTS2.png"
+                        alt="Search" class="search-icon">
+                    <input type="text" placeholder="SEARCH" class="search-input">
+                </div>
+            </div>
+            <div class="header-right">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/chaticon-O1nKKThJvkVfFz6HVq94389YFo7jP5.png"
+                    alt="Chat" class="header-icon">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/carticon-MLgjenrHeDOZZBLoITlny9eSuGTD9i.png"
+                    alt="Cart" class="header-icon">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/profileimage-ln4wYHsgrlgcgLJLM0hUq1Cb7dP3aF.png"
+                    alt="Profile" class="profile-icon">
+                <button class="seller-btn">BECOME A SELLER</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Title -->
+            <h1 class="page-title">My Account</h1>
+
+            <!-- Navigation Tabs -->
+            <nav class="tabs-container">
+                <button class="tab active">Account</button>
+                <button class="tab">Security</button>
+                <button class="tab">Orders</button>
+                <button class="tab">Addresses</button>
+                <button class="tab">Payment Methods</button>
+                <button class="tab">Wish List</button>
+            </nav>
+
+            <!-- Profile Section -->
+            <section class="profile-section">
+                <h2 class="section-title">Profile</h2>
+                <div class="profile-content">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/profileimage-ln4wYHsgrlgcgLJLM0hUq1Cb7dP3aF.png"
+                        alt="Profile Avatar" class="profile-avatar">
+                    <div class="profile-upload">
+                        <h3>Upload Profile Image</h3>
+                        <p>Must be a .jpg, .gif or .png file smaller than 10 MB and at least 400px by 400px.</p>
+                        <button class="choose-file-btn">CHOOSE FILE</button>
+                    </div>
+                </div>
+
+                <!-- Form Fields -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" placeholder="First Name" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" placeholder="Last Name" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>User ID</label>
+                        <input type="text" placeholder="#ID" class="form-input">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Details Section -->
+            <section class="contact-section">
+                <h2 class="section-title">Contact Details</h2>
+                <p class="section-description">We will use these details to keep you inform about your delivery.</p>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Email <span class="required">*</span></label>
+                        <input type="email" placeholder="Email" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="Phone Number" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" placeholder="Location" class="form-input">
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-column">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logoicon-OEAxxiuG5DPt5YgsoaoLpBUqguYmRF.png"
+                        alt="Logo" class="footer-logo">
+                </div>
+                <div class="footer-column">
+                    <ul>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Trust & Safety</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <ul>
+                        <li><a href="#">Seller Support</a></li>
+                        <li><a href="#">Buyer Protection</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <ul>
+                        <li><a href="#">Site Map</a></li>
+                        <li><a href="#">Copyright</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <ul>
+                        <li><a href="#">FAQS</a></li>
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-right">
+                    <span class="next-feature-label">Next Feature</span>
+                    <img src="/images/cardicon.png" alt="Feature" class="device-icon">
+                    <span class="footer-brand">M.Place</span>
+                </div>
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="#">Cookies Policy</a>
+                    <a href="#">Legal Terms</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                <div class="footer-social">
+                    <span>Connect:</span>
+                    <a href="#">Instagram</a>
+                    <a href="#">Linkedin</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Youtube</a>
+                    <a href="#">Youtube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Tracking - M.Place</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex: 1;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 915px;
+            margin: 0 40px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border: 1px solid #E5E5E5;
+            border-radius: 8px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 14px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .icon-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .icon-button img {
+            width: 15px;
+            height: 15px;
+        }
+
+        .profile-pic {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .become-seller-btn {
+            background: transparent;
+            border: 2px solid #7c3aed;
+            color: #7c3aed;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .become-seller-btn:hover {
+            background: #7c3aed;
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 40px 60px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #1a1a1a;
+        }
+
+        /* Progress Tracker */
+        .tracking-container {
+            background-color: #f8f8f8;
+            padding: 60px 40px 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .progress-tracker {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 60px;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background-color: #d1d5db;
+            z-index: 0;
+        }
+
+        .progress-line-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 75%;
+            background-color: #3b82f6;
+        }
+
+        .progress-step {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .step-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 15px;
+        }
+
+        .step-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #3b82f6;
+            border: 4px solid #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .step-date {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .progress-step:last-child .step-label,
+        .progress-step:last-child .step-circle {
+            background-color: #d1d5db;
+            color: #666;
+        }
+
+        /* Tracking Details */
+        .tracking-details {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tracking-entry {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .tracking-date {
+            font-weight: 600;
+            min-width: 60px;
+        }
+
+        .tracking-time {
+            min-width: 60px;
+        }
+
+        .tracking-message {
+            flex: 1;
+        }
+
+        /* Toggle Button */
+        .toggle-checkbox {
+            display: none;
+        }
+
+        .toggle-button {
+            display: inline-block;
+            padding: 12px 32px;
+            background-color: #7c3aed;
+            color: #ffffff;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .additional-tracking {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .toggle-checkbox:checked ~ .additional-tracking {
+            display: block;
+        }
+
+        .see-more-label {
+            display: block;
+        }
+
+        .see-less-label {
+            display: none;
+        }
+
+        .toggle-checkbox:checked ~ .toggle-buttons .see-more-label {
+            display: none;
+        }
+
+        .toggle-checkbox:checked ~ .toggle-buttons .see-less-label {
+            display: block;
+        }
+
+        /* Product Section */
+        .product-section {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .product-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .product-details {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .quantity-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quantity-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .quantity-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .rating-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Address Section */
+        .address-section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+        }
+
+        .address-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .address-card {
+            background-color: #f8f8f8;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .address-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .address-name {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .address-details {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #fff;
+            border-top: 1px solid #e5e5e5;
+            padding: 40px 40px 20px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #7c3aed;
+        }
+
+        .footer-logo {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 15px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #e5e5e5;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .social-links span {
+            font-size: 13px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .social-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #7c3aed;
+        }
+
+        .next-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .menu-icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            main {
+                padding: 30px 20px;
+            }
+
+            .address-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .footer-links {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .header-left {
+                width: 100%;
+                order: 2;
+            }
+
+            .search-container {
+                max-width: 100%;
+            }
+
+            .header-right {
+                width: 100%;
+                order: 1;
+                justify-content: space-between;
+            }
+
+            .become-seller-btn {
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+
+            .tracking-container {
+                padding: 40px 20px 30px;
+            }
+
+            .progress-tracker {
+                flex-wrap: wrap;
+                gap: 30px;
+            }
+
+            .progress-step {
+                flex: 1 1 45%;
+            }
+
+            .progress-line {
+                display: none;
+            }
+
+            .product-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .product-details {
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .footer-social {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 10px 15px;
+            }
+
+            main {
+                padding: 20px 15px;
+            }
+
+            .tracking-container {
+                padding: 30px 15px 20px;
+            }
+
+            .product-section {
+                padding: 20px 15px;
+            }
+
+            .address-card {
+                padding: 20px;
+            }
+
+            footer {
+                padding: 30px 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\Denis Project order part\Denis Project order part\image\Vector.png" alt="Logo" class="logo">
+        <div class="search-container">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="#666" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="text" class="search-input" placeholder="SEARCH">
+        </div>
+        </div>
+        <div class="header-right">
+            <button class="icon-button"><img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\Denis Project order part\Denis Project order part\image\icons.png"></button>
+            <button class="icon-button"><img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\Denis Project order part\Denis Project order part\image\Group 2.png"></button>
+            <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\Denis Project order part\Denis Project order part\image\Ellipse 15.png" alt="Profile" class="profile-pic">
+            <button class="become-seller-btn">Become a Seller</button>
+        </div>
+    </header>
+
+    <main>
+        <h1 class="page-title">Order Tracking : 20/B</h1>
+
+        <div class="tracking-container">
+            <div class="progress-tracker">
+                <div class="progress-line">
+                    <div class="progress-line-fill"></div>
+                </div>
+                <div class="progress-step">
+                    <span class="step-label">Order Confirmed</span>
+                    <div class="step-circle"></div>
+                    <span class="step-date">29 Dec,2023</span>
+                </div>
+                <div class="progress-step">
+                    <span class="step-label">Shipped</span>
+                    <div class="step-circle"></div>
+                    <span class="step-date">31 Dec,2023</span>
+                </div>
+                <div class="progress-step">
+                    <span class="step-label">Out For Delivery</span>
+                    <div class="step-circle"></div>
+                    <span class="step-date">2 Jan,2023</span>
+                </div>
+                <div class="progress-step">
+                    <span class="step-label">Delivered</span>
+                    <div class="step-circle"></div>
+                    <span class="step-date">8 Jan,2023</span>
+                </div>
+            </div>
+
+            <div class="tracking-details">
+                <div class="tracking-entry">
+                    <span class="tracking-date">29 Dec</span>
+                    <span class="tracking-time">00:26</span>
+                    <span class="tracking-message">Your parcel has been Intxjunded at the lcxxstlcs tacillty BO-DEX</span>
+                </div>
+                
+                <input type="checkbox" id="toggle-tracking" class="toggle-checkbox">
+                
+                <div class="additional-tracking">
+                    <div class="tracking-entry">
+                        <span class="tracking-date">30 Dec</span>
+                        <span class="tracking-time">01:26</span>
+                        <span class="tracking-message">Your parcel has departed the logistics facility BD-DEX</span>
+                    </div>
+                    <div class="tracking-entry">
+                        <span class="tracking-date"></span>
+                        <span class="tracking-time">02:26</span>
+                        <span class="tracking-message">Your parcel has been inbounded at the facility BO-DEX.</span>
+                    </div>
+                    <div class="tracking-entry">
+                        <span class="tracking-date"></span>
+                        <span class="tracking-time">02:56</span>
+                        <span class="tracking-message">Your parcel has been Picked up by BD-DEX.</span>
+                    </div>
+                </div>
+                
+                <div class="toggle-buttons" style="text-align: center; margin-top: 20px;">
+                    <label for="toggle-tracking" class="toggle-button see-more-label">SEE MORE</label>
+                    <label for="toggle-tracking" class="toggle-button see-less-label">See Less</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-section">
+            <div class="product-item">
+                <div class="product-info">
+                    <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\Denis Project order part\Denis Project order part\imagehist2\Rectangle 7@2x.png" alt="Z Fold 40 Sumsung" class="product-image">
+                    <span class="product-name">Z Fold 40 Sumsung</span>
+                </div>
+                <div class="product-details">
+                    <div class="quantity-group">
+                        <span class="quantity-label">Quantity</span>
+                        <span class="quantity-value">1</span>
+                    </div>
+                    <span class="product-price">$600</span>
+                    <a href="#" class="rating-link">Give A Rating</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="address-section">
+            <h2 class="section-title">Address</h2>
+            <div class="address-grid">
+                <div class="address-card">
+                    <h3 class="address-title">Shipping Address</h3>
+                    <p class="address-name">M.Ahmad</p>
+                    <p class="address-details">Punjab, Lahore - Gulberg, Gulberg 3 Block J, Office 218/219, FICM 2, A1 Hafeez Executive, Firdous Market</p>
+                </div>
+                <div class="address-card">
+                    <h3 class="address-title">Billing Address</h3>
+                    <p class="address-name">M.Ahmad</p>
+                    <p class="address-details">Punjab, Lahore - Gulberg, Gulberg 3 Block J, Office 218/219, FICM 2, A1 Hafeez Executive, Firdous Market</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\Denis Project order part\Denis Project order part\imagehist\Vector (7).png" alt="Logo" class="footer-logo">
+                <ul>
+                    <li><a href="#">Returns & Refunds</a></li>
+                    <li><a href="#">Trust & Safety</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Seller Support</h3>
+                <ul>
+                    <li><a href="#">Buyer Protection</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Site Map</h3>
+                <ul>
+                    <li><a href="#">Copyright</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>FAQS</h3>
+                <ul>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Contact us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <div class="next-feature">
+                    <span>Next Feature</span>
+                    <img src="C:\Users\KhaGn\OneDrive\Documenti\dias html\Denis Project order part\Denis Project order part\imagehist\Vector (8).png" alt="Menu" class="menu-icon">
+                    <span>M.Place</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-links">
+                <a href="#">Cookies Policy</a>
+                <a href="#">Legal Terms</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="social-links">
+                <span>Connect:</span>
+                <a href="#">Instagram</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">Facebook</a>
+                <a href="#">Youtube</a>
+                <a href="#">Youtube</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
