@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Payment Method</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 2L6 8V16L16 22L26 16V8L16 2Z" fill="#7C3AED"/>
+                            <path d="M16 22L6 28V20L16 26V22Z" fill="#A78BFA"/>
+                            <path d="M26 20V28L16 22V26L26 20Z" fill="#A78BFA"/>
+                        </svg>
+                    </div>
+                    <div class="search-bar">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="9" cy="9" r="6" stroke="#6B7280" stroke-width="2"/>
+                            <path d="M13.5 13.5L17 17" stroke="#6B7280" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <input type="text" placeholder="SEARCH">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="6" width="18" height="12" rx="2" stroke="#4B5563" stroke-width="2"/>
+                            <path d="M3 10H21" stroke="#4B5563" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <button class="icon-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 3H6L8 16H18L21 7H7" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="9" cy="20" r="1" fill="#4B5563"/>
+                            <circle cx="17" cy="20" r="1" fill="#4B5563"/>
+                        </svg>
+                    </button>
+                    <div class="avatar">
+                        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Add%20Paymenyt-R7vhwec9GXYtikcftUGZBTjFvpcuqD.png" alt="Avatar">
+                    </div>
+                    <button class="become-seller-btn">BECOME A SELLER</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <h1 class="page-title">Add Payment Method</h1>
+            
+            <div class="content-grid">
+                <!-- Form Section -->
+                <div class="form-section">
+                    <h2 class="section-title">Card Details</h2>
+                    
+                    <form class="payment-form">
+                        <div class="form-group">
+                            <label class="form-label">
+                                Card <span class="required">*</span>
+                            </label>
+                            <div class="input-with-icon">
+                                <svg width="20" height="16" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="1" y="1" width="18" height="14" rx="2" stroke="#9CA3AF" stroke-width="1.5"/>
+                                    <rect x="1" y="5" width="18" height="3" fill="#9CA3AF"/>
+                                </svg>
+                                <input type="text" placeholder="1234 1234 1234 1324" class="form-input">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                Card Holder Name <span class="required">*</span>
+                            </label>
+                            <input type="text" placeholder="Mike Wazouski" class="form-input">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Security Code <span class="required">*</span>
+                                </label>
+                                <input type="text" placeholder="123" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Expiration Date <span class="required">*</span>
+                                </label>
+                                <input type="text" placeholder="MM/YY" class="form-input">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Country/ Region</label>
+                            <select class="form-select">
+                                <option>United States</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="submit-btn">ADD CARD</button>
+                    </form>
+                </div>
+
+                <!-- Card Preview Section -->
+                <div class="card-preview-section">
+                    <div class="card-preview">
+                        <div class="card-visual">
+                            <div class="card-logo">
+                                <span class="verifone-badge">Verifone</span>
+                            </div>
+                            <div class="card-number">476215******0902</div>
+                            <div class="card-holder">Mike Wazouski</div>
+                            <div class="card-expiry">Expiry: 02/2024</div>
+                            <div class="card-actions">
+                                <button class="card-action-btn make-default">Make Default</button>
+                                <button class="card-action-btn remove">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 2L6 8V16L16 22L26 16V8L16 2Z" fill="#7C3AED"/>
+                        <path d="M16 22L6 28V20L16 26V22Z" fill="#A78BFA"/>
+                        <path d="M26 20V28L16 22V26L26 20Z" fill="#A78BFA"/>
+                    </svg>
+                </div>
+                <div class="footer-columns">
+                    <div class="footer-column">
+                        <a href="#">Returns & Refunds</a>
+                        <a href="#">Trust & Safety</a>
+                    </div>
+                    <div class="footer-column">
+                        <a href="#">Seller Support</a>
+                        <a href="#">Buyer Protection</a>
+                    </div>
+                    <div class="footer-column">
+                        <a href="#">Site Map</a>
+                        <a href="#">Copyright</a>
+                    </div>
+                    <div class="footer-column">
+                        <a href="#">FAQS</a>
+                        <a href="#">About us</a>
+                        <a href="#">Contact us</a>
+                    </div>
+                </div>
+                <div class="footer-badge">
+                    <span>Next Feature</span>
+                    <div class="badge-icon">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <rect width="20" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <span class="m-place">M.Place</span>
+                </div>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="#">Cookies Policy</a>
+                    <a href="#">Legal Terms</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                <div class="footer-social">
+                    <span>Connect:</span>
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Youtube</a>
+                    <a href="#">Youtube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - M.Place</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family:
+                'Chakra Petch', sans-serif;
+            background-color: #fff;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 40px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 10px 16px;
+            max-width: 500px;
+            flex: 1;
+        }
+
+        .search-bar img {
+            width: 18px;
+            height: 18px;
+            opacity: 0.5;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            outline: none;
+            margin-left: 10px;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-icon {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #ff8c00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .become-seller-btn {
+            border: 1px solid #9f7aea;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            background: white;
+            transition: all 0.2s;
+            color: #9f7aea
+        }
+
+        .become-seller-btn:hover {
+            background: #9f7aea;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 40px;
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+        }
+
+        .tab {
+            padding: 12px 0;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .tab.active {
+            color: #7c3aed;
+            font-weight: 500;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #7c3aed;
+        }
+
+        .tab-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .tab-dropdown::after {
+            content: '';
+            border: solid #333;
+            border-width: 0 2px 2px 0;
+            padding: 3px;
+            transform: rotate(45deg);
+            margin-bottom: 3px;
+        }
+
+        /* Order Cards */
+        .orders-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .order-wrapper {
+            display: flex;
+            gap: 30px;
+        }
+
+        .order-card {
+            flex: 1;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #f5f5f5fa;
+        }
+
+        .order-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            padding: 16px 20px;
+            font-size: 13px;
+            flex-wrap: wrap;
+        }
+
+        .order-header-item {
+            display: flex;
+            gap: 8px;
+        }
+
+        .order-header-item span:first-child {
+            color: #888;
+        }
+
+        .order-header-item span:last-child {
+            font-weight: 600;
+        }
+
+        .order-divider {
+            border-top: 2px dashed #ddd;
+            margin: 0 20px;
+        }
+
+        .order-items {
+            padding: 20px;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .order-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .product-image {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-name {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .product-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 13px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .meta-label {
+            color: #888;
+        }
+
+        .meta-value {
+            border: 1px solid #ddd;
+            padding: 4px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        /* Action Buttons */
+        .order-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 200px;
+        }
+
+        .btn-buy-again {
+            background: #9f7aea;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-buy-again:hover {
+            background: #805ad5;
+        }
+
+        .btn-help {
+            background: white;
+            color: #7adaea;
+            border: 1px solid #7adaea;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-help:hover {
+            background: #f5f0ff;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 60px;
+            border-top: 1px solid #eee;
+            padding: 40px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-column a {
+            font-size: 14px;
+            color: #333;
+            transition: color 0.2s;
+        }
+
+        .footer-column a:hover {
+            color: #7c3aed;
+        }
+
+        .next-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #ddd;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            background-color: #f5f5f5fa;
+        }
+
+        .next-feature img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .next-feature span:last-child {
+            font-weight: 600;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 30px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .footer-legal a:hover {
+            color: #7c3aed;
+        }
+
+        .footer-social {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            font-size: 13px;
+        }
+
+        .footer-social span {
+            font-weight: 600;
+        }
+
+        .footer-social a {
+            color: #666;
+        }
+
+        .footer-social a:hover {
+            color: #7c3aed;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .order-wrapper {
+                flex-direction: column;
+            }
+
+            .order-actions {
+                flex-direction: row;
+                width: 100%;
+            }
+
+            .order-actions button {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 12px 20px;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .header-left {
+                order: 1;
+                flex: 0 0 auto;
+            }
+
+            .search-bar {
+                order: 3;
+                flex: 1 0 100%;
+                max-width: 100%;
+            }
+
+            .header-right {
+                order: 2;
+                gap: 15px;
+            }
+
+            .become-seller-btn {
+                display: none;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+
+            .tabs {
+                gap: 20px;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+
+            .tab {
+                white-space: nowrap;
+                font-size: 13px;
+            }
+
+            .order-header {
+                gap: 15px;
+            }
+
+            .order-item {
+                flex-wrap: wrap;
+            }
+
+            .product-image {
+                width: 80px;
+                height: 80px;
+            }
+
+            .product-price {
+                width: 100%;
+                text-align: left;
+                margin-top: 10px;
+            }
+
+            .order-actions {
+                flex-direction: column;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-social {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-icon {
+                width: 18px;
+                height: 18px;
+            }
+
+            .user-avatar {
+                width: 32px;
+                height: 32px;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+
+            .tabs {
+                gap: 15px;
+            }
+
+            .order-header {
+                font-size: 12px;
+                gap: 10px;
+            }
+
+            .product-name {
+                font-size: 14px;
+            }
+
+            .product-meta {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .footer {
+                padding: 30px 20px;
+            }
+
+            .footer-legal {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <a href="#" class="logo">
+                <img src="/images/logobrand.png" alt="M.Place Logo">
+            </a>
+            <div class="search-bar">
+                <img src="/images/searchicon.png" alt="Search">
+                <input type="text" placeholder="SEARCH">
+            </div>
+        </div>
+        <div class="header-right">
+            <img src="/images/chaticon.png" alt="Chat" class="header-icon">
+            <img src="/images/carticon.png" alt="Cart" class="header-icon">
+            <div class="user-avatar">
+                CP
+            </div>
+            <button class="become-seller-btn">BECOME A SELLER</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <h1 class="page-title">My Orders</h1>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active">Orders All (3)</div>
+            <div class="tab">Delivered</div>
+            <div class="tab">Not Yet Shipped</div>
+            <div class="tab">Cancelled Orders</div>
+            <div class="tab-dropdown">Last 30 Days</div>
+        </div>
+
+        <!-- Orders -->
+        <div class="orders-container">
+            <!-- Order 1 -->
+            <div class="order-wrapper">
+                <div class="order-card">
+                    <div class="order-header">
+                        <div class="order-header-item">
+                            <span>From</span>
+                            <span>Sumsung</span>
+                        </div>
+                        <div class="order-header-item">
+                            <span>Order ID</span>
+                            <span>20/b</span>
+                        </div>
+                        <div class="order-header-item">
+                            <span>Purchased</span>
+                            <span>24 Dec, 2023</span>
+                        </div>
+                        <div class="order-header-item">
+                            <span>Est Delivery</span>
+                            <span>2 Jan, 2024</span>
+                        </div>
+                    </div>
+                    <div class="order-divider"></div>
+                    <div class="order-items">
+                        <div class="order-item">
+                            <img src="/images/phone.png" alt="Z Fold 40 Samsung" class="product-image">
+                            <div class="product-details">
+                                <div class="product-name">Z Fold 40 Sumsung</div>
+                                <div class="product-meta">
+                                    <div class="meta-item">
+                                        <span class="meta-label">Quantity</span>
+                                        <span class="meta-value">1</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">Color</span>
+                                        <span class="meta-value">Purple</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-price">$600</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-actions">
+                    <button class="btn-buy-again">BUY AGAIN</button>
+                    <button class="btn-help">HELP WITH ORDER</button>
+                </div>
+            </div>
+
+            <!-- Order 2 -->
+            <div class="order-wrapper">
+                <div class="order-card">
+                    <div class="order-header">
+                        <div class="order-header-item">
+                            <span>From</span>
+                            <span>Sumsung</span>
+                        </div>
+                        <div class="order-header-item">
+                            <span>Order ID</span>
+                            <span>20-A</span>
+                        </div>
+                        <div class="order-header-item">
+                            <span>Purchased</span>
+                            <span>24 Dec, 2023</span>
+                        </div>
+                        <div class="order-header-item">
+                            <span>Delivered</span>
+                            <span>1 Jan, 2024</span>
+                        </div>
+                    </div>
+                    <div class="order-divider"></div>
+                    <div class="order-items">
+                        <div class="order-item">
+                            <img src="/images/bike.png" alt="Z Fold 40 Samsung" class="product-image">
+                            <div class="product-details">
+                                <div class="product-name">Z Fold 40 Sumsung</div>
+                                <div class="product-meta">
+                                    <div class="meta-item">
+                                        <span class="meta-label">Quantity</span>
+                                        <span class="meta-value">1</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-price">$50</div>
+                        </div>
+                        <div class="order-item">
+                            <img src="/images/toygun.png" alt="TikTok Mini Toy Gun" class="product-image">
+                            <div class="product-details">
+                                <div class="product-name">TikTok Mini Toy Gun 3D STL File 356</div>
+                                <div class="product-meta">
+                                    <div class="meta-item">
+                                        <span class="meta-label">Quantity</span>
+                                        <span class="meta-value">2</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-price">$100</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-actions">
+                    <button class="btn-buy-again">BUY AGAIN</button>
+                    <button class="btn-help">HELP WITH ORDER</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <img src="/images/logobrand.png" alt="M.Place Logo" class="footer-logo">
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <a href="#">Returns & Refunds</a>
+                    <a href="#">Trust & Safety</a>
+                </div>
+                <div class="footer-column">
+                    <a href="#">Seller Support</a>
+                    <a href="#">Buyer Protection</a>
+                </div>
+                <div class="footer-column">
+                    <a href="#">Site Map</a>
+                    <a href="#">Copyright</a>
+                </div>
+                <div class="footer-column">
+                    <a href="#">FAQS</a>
+                    <a href="#">About us</a>
+                    <a href="#">Contact us</a>
+                </div>
+                <div class="next-feature">
+                    <span>Next Feature</span>
+                    <img src="/images/cardicon.png" alt="Card Icon">
+                    <span>M.Place</span>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <a href="#">Cookies Policy</a>
+                    <a href="#">Legal Terms</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                <div class="footer-social">
+                    <span>Connect:</span>
+                    <a href="#">Instagram</a>
+                    <a href="#">Linkedin</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Youtube</a>
+                    <a href="#">Youtube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

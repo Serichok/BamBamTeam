@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Wish List</title>
+    <link rel="stylesheet" href="wish-list-styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="32" height="32" rx="6" fill="#7C3AED"/>
+                        <path d="M16 8L12 12L16 16L12 20L16 24L20 20L16 16L20 12L16 8Z" fill="white"/>
+                    </svg>
+                </div>
+                <div class="search-container">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="9" cy="9" r="6" stroke="#6B7280" stroke-width="2"/>
+                        <path d="M13 13L17 17" stroke="#6B7280" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <input type="text" placeholder="SEARCH" class="search-input">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="5" width="18" height="14" rx="2" stroke="#6B7280" stroke-width="2"/>
+                        <path d="M3 8L12 13L21 8" stroke="#6B7280" stroke-width="2"/>
+                    </svg>
+                </button>
+                <button class="icon-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 2L7 6H3L8 10L6 14L11 10L16 14L14 10L19 6H15L13 2L11 6L9 2Z" stroke="#6B7280" stroke-width="2"/>
+                    </svg>
+                </button>
+                <div class="profile-pic">
+                    <img src="/images/add-20paymenyt.png" alt="Profile">
+                </div>
+                <button class="become-seller-btn">BECOME A SELLER</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <h1 class="page-title">My Account</h1>
+
+            <!-- Navigation Tabs -->
+            <nav class="tabs">
+                <a href="#" class="tab">Account</a>
+                <a href="#" class="tab">Security</a>
+                <a href="#" class="tab">Orders</a>
+                <a href="#" class="tab">Addresses</a>
+                <a href="#" class="tab">Payment Methods</a>
+                <a href="#" class="tab active">Wish List</a>
+            </nav>
+
+            <!-- Favorite Items Section -->
+            <section class="section">
+                <h2 class="section-title">Favorite Items</h2>
+                <p class="section-description">You can add your credit and debit card details here for future purchases.</p>
+
+                <div class="items-list">
+                    <!-- Product Item 1 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="/placeholder.svg?height=80&width=80" alt="TikTok Mini Toy Gun">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">TikTok Mini Toy Gun 3D STL File</h3>
+                            <p class="product-seller">By <strong>Ppik Toys</strong></p>
+                            <div class="product-icon">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="2" width="12" height="12" rx="1" stroke="#6B7280" stroke-width="1.5"/>
+                                    <path d="M6 8L8 10L10 6" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="product-price">
+                            <div class="price-info">
+                                <span class="price-current">$50</span>
+                                <span class="price-old">$80</span>
+                            </div>
+                            <span class="price-dropped">Price Dropped</span>
+                        </div>
+                        <button class="add-to-cart-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 3H5L7 13H17L19 6H6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="8" cy="17" r="1" fill="white"/>
+                                <circle cx="16" cy="17" r="1" fill="white"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Product Item 2 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="/placeholder.svg?height=80&width=80" alt="TikTok Mini Toy Gun">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">TikTok Mini Toy Gun 3D STL File</h3>
+                            <p class="product-seller">By <strong>Ppik Toys</strong></p>
+                            <div class="product-icon">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="2" width="12" height="12" rx="1" stroke="#6B7280" stroke-width="1.5"/>
+                                    <path d="M6 8L8 10L10 6" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="product-price">
+                            <div class="price-info">
+                                <span class="price-current">$50</span>
+                                <span class="price-old">$80</span>
+                            </div>
+                            <span class="price-dropped">Price Dropped</span>
+                        </div>
+                        <button class="add-to-cart-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 3H5L7 13H17L19 6H6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="8" cy="17" r="1" fill="white"/>
+                                <circle cx="16" cy="17" r="1" fill="white"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Product Item 3 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="/placeholder.svg?height=80&width=80" alt="TikTok Mini Toy Gun">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">TikTok Mini Toy Gun 3D STL File</h3>
+                            <p class="product-seller">By <strong>Ppik Toys</strong></p>
+                            <div class="product-icon">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="2" width="12" height="12" rx="1" stroke="#6B7280" stroke-width="1.5"/>
+                                    <path d="M6 8L8 10L10 6" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="product-price">
+                            <div class="price-info">
+                                <span class="price-current">$50</span>
+                                <span class="price-old">$80</span>
+                            </div>
+                            <span class="price-dropped">Price Dropped</span>
+                        </div>
+                        <button class="add-to-cart-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 3H5L7 13H17L19 6H6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="8" cy="17" r="1" fill="white"/>
+                                <circle cx="16" cy="17" r="1" fill="white"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Product Item 4 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="/placeholder.svg?height=80&width=80" alt="TikTok Mini Toy Gun">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">TikTok Mini Toy Gun 3D STL File</h3>
+                            <p class="product-seller">By <strong>Ppik Toys</strong></p>
+                            <div class="product-icon">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="2" width="12" height="12" rx="1" stroke="#6B7280" stroke-width="1.5"/>
+                                    <path d="M6 8L8 10L10 6" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="product-price">
+                            <div class="price-info">
+                                <span class="price-current">$50</span>
+                                <span class="price-old">$80</span>
+                            </div>
+                            <span class="price-dropped">Price Dropped</span>
+                        </div>
+                        <button class="add-to-cart-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 3H5L7 13H17L19 6H6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="8" cy="17" r="1" fill="white"/>
+                                <circle cx="16" cy="17" r="1" fill="white"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Subscribed Stores Section -->
+            <section class="section">
+                <h2 class="section-title">Subscribed Stores</h2>
+                <p class="section-description">You can add your credit and debit card details here for future purchases.</p>
+
+                <div class="stores-grid">
+                    <!-- Samsung Store -->
+                    <div class="store-card">
+                        <div class="store-logo">
+                            <svg width="80" height="40" viewBox="0 0 80 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="80" height="40" rx="8" fill="#1428A0"/>
+                                <text x="40" y="26" fill="white" font-family="Arial" font-weight="bold" font-size="16" text-anchor="middle">SAMSUNG</text>
+                            </svg>
+                        </div>
+                        <div class="store-info">
+                            <h3 class="store-name">Samsung</h3>
+                            <div class="store-rating">
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star half">★</span>
+                            </div>
+                            <p class="store-delivery">On Time Delivery: 100%</p>
+                            <p class="store-response">Responds Within: 1hr</p>
+                        </div>
+                        <button class="delete-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 7H15M8 10V14M12 10V14M6 7V16C6 16.5 6.5 17 7 17H13C13.5 17 14 16.5 14 16V7M8 7V5C8 4.5 8.5 4 9 4H11C11.5 4 12 4.5 12 5V7" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Daraz Store -->
+                    <div class="store-card">
+                        <div class="store-logo daraz">
+                            <svg width="80" height="40" viewBox="0 0 80 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M15 8L20 20L15 32L10 20L15 8Z" fill="#F85606"/>
+                                <path d="M20 12L25 20L20 28L15 20L20 12Z" fill="#FF7A00"/>
+                            </svg>
+                        </div>
+                        <div class="store-info">
+                            <h3 class="store-name">Daraz</h3>
+                            <div class="store-rating">
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star half">★</span>
+                            </div>
+                            <p class="store-delivery">On Time Delivery: 100%</p>
+                            <p class="store-response">Responds Within: 1hr</p>
+                        </div>
+                        <button class="delete-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 7H15M8 10V14M12 10V14M6 7V16C6 16.5 6.5 17 7 17H13C13.5 17 14 16.5 14 16V7M8 7V5C8 4.5 8.5 4 9 4H11C11.5 4 12 4.5 12 5V7" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Google Store -->
+                    <div class="store-card">
+                        <div class="store-logo">
+                            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="30" cy="22" r="8" fill="#4285F4"/>
+                                <circle cx="38" cy="30" r="8" fill="#EA4335"/>
+                                <circle cx="30" cy="38" r="8" fill="#FBBC05"/>
+                                <circle cx="22" cy="30" r="8" fill="#34A853"/>
+                            </svg>
+                        </div>
+                        <div class="store-info">
+                            <h3 class="store-name">Google</h3>
+                            <div class="store-rating">
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star half">★</span>
+                            </div>
+                            <p class="store-delivery">On Time Delivery: 100%</p>
+                            <p class="store-response">Responds Within: 1hr</p>
+                        </div>
+                        <button class="delete-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 7H15M8 10V14M12 10V14M6 7V16C6 16.5 6.5 17 7 17H13C13.5 17 14 16.5 14 16V7M8 7V5C8 4.5 8.5 4 9 4H11C11.5 4 12 4.5 12 5V7" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="6" fill="#7C3AED"/>
+                    <path d="M16 8L12 12L16 16L12 20L16 24L20 20L16 16L20 12L16 8Z" fill="white"/>
+                </svg>
+            </div>
+            
+            <div class="footer-content">
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <a href="#" class="footer-link">Returns & Refunds</a>
+                        <a href="#" class="footer-link">Trust & Safety</a>
+                    </div>
+                    <div class="footer-column">
+                        <a href="#" class="footer-link">Seller Support</a>
+                        <a href="#" class="footer-link">Buyer Protection</a>
+                    </div>
+                    <div class="footer-column">
+                        <a href="#" class="footer-link">Site Map</a>
+                        <a href="#" class="footer-link">Copyright</a>
+                    </div>
+                    <div class="footer-column">
+                        <a href="#" class="footer-link">FAQS</a>
+                        <a href="#" class="footer-link">About us</a>
+                        <a href="#" class="footer-link">Contact us</a>
+                    </div>
+                </div>
+                
+                <div class="footer-brand">
+                    <span class="next-feature">Next Feature</span>
+                    <div class="brand-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <span class="brand-name">M.Place</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-legal">
+                <a href="#" class="legal-link">Cookies Policy</a>
+                <a href="#" class="legal-link">Legal Terms</a>
+                <a href="#" class="legal-link">Privacy Policy</a>
+            </div>
+            <div class="footer-social">
+                <span class="social-label">Connect:</span>
+                <a href="#" class="social-link">Instagram</a>
+                <a href="#" class="social-link">LinkedIn</a>
+                <a href="#" class="social-link">Facebook</a>
+                <a href="#" class="social-link">Youtube</a>
+                <a href="#" class="social-link">Youtube</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

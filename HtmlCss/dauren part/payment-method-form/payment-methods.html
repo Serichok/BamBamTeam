@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Payment Methods</title>
+    <link rel="stylesheet" href="payment-styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 2L6 8V14C6 21 10.5 27.5 16 30C21.5 27.5 26 21 26 14V8L16 2Z" fill="#7C3AED"/>
+                </svg>
+            </div>
+            <div class="search-bar">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM19 19l-4.35-4.35" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <input type="text" placeholder="SEARCH">
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <button class="icon-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 2L7 6H3l5 4-2 6 5-3 5 3-2-6 5-4h-4l-2-4-4 4z" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <div class="profile-avatar">
+                <img src="/images/add-20paymenyt.png" alt="Profile">
+            </div>
+            <button class="become-seller-btn">BECOME A SELLER</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <h1 class="page-title">My Account</h1>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <a href="#" class="tab">Account</a>
+            <a href="#" class="tab">Security</a>
+            <a href="#" class="tab">Orders</a>
+            <a href="#" class="tab">Addresses</a>
+            <a href="#" class="tab tab-active">Payment Methods</a>
+            <a href="#" class="tab">Wish List</a>
+        </nav>
+
+        <!-- Credit/Debit Cards Section -->
+        <section class="section">
+            <h2 class="section-title">Credit/ Debit Cards</h2>
+            <p class="section-description">You can add your credit and debit card details here for future purchases.</p>
+            
+            <div class="cards-grid">
+                <!-- Card 1 - Verifone -->
+                <div class="payment-card card-gradient-blue">
+                    <div class="card-header">
+                        <div class="card-logo-box">
+                            <span class="card-logo-text">Verifone</span>
+                        </div>
+                        <div class="card-number">476215******0902</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-holder">Mike Wazowski</div>
+                        <div class="card-expiry">Expiry: 02/2024</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-action-btn default">Make Default</button>
+                        <button class="card-action-btn remove">Remove</button>
+                    </div>
+                </div>
+
+                <!-- Card 2 - Mastercard -->
+                <div class="payment-card card-gradient-orange">
+                    <div class="card-header">
+                        <div class="card-logo-circles">
+                            <div class="circle circle-red"></div>
+                            <div class="circle circle-yellow"></div>
+                        </div>
+                        <div class="card-number">476215******0902</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-holder">Mike Wazowski</div>
+                        <div class="card-expiry">Expiry: 07/2078</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-action-btn default">Make Default</button>
+                        <button class="card-action-btn remove">Remove</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bank Account Section -->
+        <section class="section">
+            <h2 class="section-title">Bank Account</h2>
+            <p class="section-description">You can add your Bank Account details here for future purchases.</p>
+            
+            <div class="add-new-card">
+                <button class="add-new-btn">
+                    <span class="plus-icon">+</span>
+                    Add New
+                </button>
+            </div>
+        </section>
+
+        <!-- MicroFinance Options Section -->
+        <section class="section">
+            <h2 class="section-title">MicroFinance Options</h2>
+            <p class="section-description">You can add your Bank Account details here for future purchases.</p>
+            
+            <div class="cards-grid">
+                <!-- Card 3 - VISA -->
+                <div class="payment-card card-gradient-pink">
+                    <div class="card-header">
+                        <div class="card-logo-box visa">
+                            <span class="card-logo-text">VISA</span>
+                        </div>
+                        <div class="card-number">586115******0902</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-holder">Mike Wazowski</div>
+                        <div class="card-expiry">Expiry: 07/2078</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-action-btn default">Make Default</button>
+                        <button class="card-action-btn remove">Remove</button>
+                    </div>
+                </div>
+
+                <!-- Card 4 - Skrill -->
+                <div class="payment-card card-gradient-purple">
+                    <div class="card-header">
+                        <div class="card-logo-box skrill">
+                            <span class="card-logo-text">Skrill</span>
+                        </div>
+                        <div class="card-number">82967******0902</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-holder">James P. Sullivan</div>
+                        <div class="card-expiry">Expiry: 02/2024</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-action-btn default">Make Default</button>
+                        <button class="card-action-btn remove">Remove</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 2L6 8V14C6 21 10.5 27.5 16 30C21.5 27.5 26 21 26 14V8L16 2Z" fill="#7C3AED"/>
+                </svg>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <a href="#" class="footer-link">Returns & Refunds</a>
+                    <a href="#" class="footer-link">Trust & Safety</a>
+                </div>
+                <div class="footer-column">
+                    <a href="#" class="footer-link">Seller Support</a>
+                    <a href="#" class="footer-link">Buyer Protection</a>
+                </div>
+                <div class="footer-column">
+                    <a href="#" class="footer-link">Site Map</a>
+                    <a href="#" class="footer-link">Copyright</a>
+                </div>
+                <div class="footer-column">
+                    <a href="#" class="footer-link">FAQS</a>
+                    <a href="#" class="footer-link">About us</a>
+                    <a href="#" class="footer-link">Contact us</a>
+                </div>
+            </div>
+
+            <div class="footer-badge">
+                <span class="next-feature">Next Feature</span>
+                <div class="badge-icon">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="16" height="16" rx="2" stroke="#333" stroke-width="1"/>
+                    </svg>
+                </div>
+                <span class="m-place">M.Place</span>
+            </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+            <div class="footer-legal">
+                <a href="#" class="legal-link">Cookies Policy</a>
+                <a href="#" class="legal-link">Legal Terms</a>
+                <a href="#" class="legal-link">Privacy Policy</a>
+            </div>
+            <div class="footer-social">
+                <span class="connect-label">Connect:</span>
+                <a href="#" class="social-link">Instagram</a>
+                <a href="#" class="social-link">Linkedin</a>
+                <a href="#" class="social-link">Facebook</a>
+                <a href="#" class="social-link">Youtube</a>
+                <a href="#" class="social-link">Youtube</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
